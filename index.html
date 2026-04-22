@@ -8,1003 +8,469 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
   :root {
-    --cream: #F7F4EE;
-    --ink: #1A1714;
-    --ink-soft: #4A4540;
-    --ink-muted: #8A8480;
-    --accent: #8B4B3B;
-    --accent-light: #C4785E;
-    --accent-pale: #F0DDD8;
-    --teal: #2D6B6B;
-    --teal-light: #5A9EA0;
-    --teal-pale: #D8EDEE;
-    --gold: #B8913A;
-    --gold-pale: #F5EDD8;
-    --border: rgba(26,23,20,0.12);
-    --border-strong: rgba(26,23,20,0.22);
+    --cream: #F7F4EE; --ink: #1A1714; --ink-soft: #4A4540; --ink-muted: #8A8480;
+    --accent: #8B4B3B; --accent-light: #C4785E; --accent-pale: #F0DDD8;
+    --teal: #2D6B6B; --teal-light: #5A9EA0; --teal-pale: #D8EDEE;
+    --gold: #B8913A; --gold-pale: #F5EDD8;
+    --border: rgba(26,23,20,0.12); --border-strong: rgba(26,23,20,0.22);
     --shadow: 0 2px 24px rgba(26,23,20,0.08);
   }
-
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--cream);
-    color: var(--ink);
-    font-size: 16px;
-    line-height: 1.6;
-    min-height: 100vh;
-  }
-
-  /* Background texture */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      repeating-linear-gradient(0deg, transparent, transparent 48px, rgba(26,23,20,0.025) 48px, rgba(26,23,20,0.025) 49px),
-      repeating-linear-gradient(90deg, transparent, transparent 48px, rgba(26,23,20,0.015) 48px, rgba(26,23,20,0.015) 49px);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
-
-  /* ── HEADER ── */
-  header {
-    border-bottom: 1px solid var(--border-strong);
-    padding: 3rem 0 2.5rem;
-    margin-bottom: 3rem;
-  }
-
-  .header-inner {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: end;
-    gap: 2rem;
-  }
-
-  .header-eyebrow {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 0.75rem;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .header-eyebrow::after {
-    content: '';
-    display: block;
-    width: 40px;
-    height: 1px;
-    background: var(--accent);
-  }
-
-  h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 5vw, 3.2rem);
-    font-weight: 600;
-    line-height: 1.15;
-    color: var(--ink);
-    letter-spacing: -0.02em;
-  }
-
-  h1 em {
-    font-style: italic;
-    color: var(--accent);
-  }
-
-  .header-meta {
-    font-size: 13px;
-    color: var(--ink-muted);
-    margin-top: 1rem;
-  }
-
-  .header-meta span {
-    color: var(--ink-soft);
-    font-weight: 500;
-  }
-
-  .period-badge {
-    background: var(--ink);
-    color: var(--cream);
-    padding: 0.4rem 1rem;
-    border-radius: 2px;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    white-space: nowrap;
-    align-self: start;
-  }
-
-  /* ── NAV ── */
-  .sticky-nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: var(--cream);
-    border-bottom: 1px solid var(--border);
-    padding: 0.85rem 0;
-    margin-bottom: 3rem;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 2rem;
-    list-style: none;
-    overflow-x: auto;
-  }
-
-  .nav-links a {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--ink-muted);
-    text-decoration: none;
-    letter-spacing: 0.03em;
-    transition: color 0.2s;
-    white-space: nowrap;
-  }
-  .nav-links a:hover { color: var(--accent); }
-
-  /* ── SECTION ── */
-  section { margin-bottom: 4rem; }
-
-  .section-header {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-    margin-bottom: 1.75rem;
-    padding-bottom: 0.85rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .section-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 13px;
-    color: var(--accent);
-    font-style: italic;
-  }
-
-  h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--ink);
-    letter-spacing: -0.01em;
-  }
-
-  h3 {
-    font-size: 12px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--ink-muted);
-    margin-bottom: 1rem;
-  }
-
-  /* ── KPI GRID ── */
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 1px;
-    background: var(--border-strong);
-    border: 1px solid var(--border-strong);
-    margin-bottom: 2rem;
-  }
-
-  .kpi-card {
-    background: var(--cream);
-    padding: 1.5rem 1.75rem;
-    position: relative;
-    overflow: hidden;
-    transition: background 0.2s;
-  }
-  .kpi-card:hover { background: #fff; }
-
-  .kpi-card.accent-teal { border-top: 3px solid var(--teal); }
-  .kpi-card.accent-coral { border-top: 3px solid var(--accent); }
-  .kpi-card.accent-gold { border-top: 3px solid var(--gold); }
-  .kpi-card.accent-muted { border-top: 3px solid var(--ink-muted); }
-
-  .kpi-label {
-    font-size: 11px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--ink-muted);
-    margin-bottom: 0.6rem;
-  }
-
-  .kpi-value {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.4rem;
-    font-weight: 600;
-    color: var(--ink);
-    line-height: 1;
-    letter-spacing: -0.02em;
-  }
-
-  .kpi-sub {
-    font-size: 12px;
-    color: var(--ink-muted);
-    margin-top: 0.4rem;
-  }
-
-  .kpi-delta {
-    font-size: 11px;
-    font-weight: 500;
-    display: inline-block;
-    margin-top: 0.5rem;
-    padding: 2px 7px;
-    border-radius: 2px;
-  }
-  .delta-neg { background: var(--accent-pale); color: var(--accent); }
-  .delta-pos { background: var(--teal-pale); color: var(--teal); }
-
-  /* ── CHARTS ── */
-  .chart-card {
-    background: #fff;
-    border: 1px solid var(--border);
-    padding: 2rem;
-    margin-bottom: 1.5rem;
-    box-shadow: var(--shadow);
-  }
-
-  .chart-title {
-    font-size: 11px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--ink-muted);
-    margin-bottom: 1.5rem;
-  }
-
-  .chart-wrap { position: relative; width: 100%; }
-
-  /* ── TWO-COL ── */
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-  @media(max-width:700px){ .two-col { grid-template-columns: 1fr; } }
-
-  /* ── SEMESTRAL BARS ── */
-  .sem-table { width: 100%; border-collapse: collapse; }
-  .sem-table td { padding: 0.85rem 0; vertical-align: middle; }
-  .sem-table tr { border-bottom: 1px solid var(--border); }
-  .sem-table tr:last-child { border-bottom: none; }
-
-  .sem-period {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--ink);
-    width: 200px;
-  }
-  .sem-period small {
-    display: block;
-    font-size: 11px;
-    color: var(--ink-muted);
-    font-weight: 400;
-  }
-
-  .sem-bar-col { padding: 0 1.5rem !important; }
-
-  .sem-bar-bg {
-    background: rgba(26,23,20,0.07);
-    height: 8px;
-    border-radius: 1px;
-    overflow: hidden;
-  }
-  .sem-bar-fill { height: 100%; border-radius: 1px; transition: width 1s ease; }
-
-  .sem-count {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: var(--ink);
-    text-align: right;
-    width: 70px;
-  }
-
-  .sem-badge {
-    font-size: 10px;
-    padding: 2px 6px;
-    border-radius: 2px;
-    font-weight: 500;
-    text-align: center;
-    white-space: nowrap;
-    display: block;
-    margin-top: 3px;
-  }
-
-  /* ── TABLE ── */
-  .data-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-  }
-  .data-table th {
-    font-size: 11px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-muted);
-    padding: 0.6rem 1rem;
-    text-align: left;
-    border-bottom: 1px solid var(--border-strong);
-    background: var(--cream);
-  }
-  .data-table td {
-    padding: 0.7rem 1rem;
-    border-bottom: 1px solid var(--border);
-    color: var(--ink-soft);
-  }
-  .data-table tr:hover td { background: rgba(139,75,59,0.03); }
-  .data-table td.num {
-    font-family: 'Playfair Display', serif;
-    font-weight: 600;
-    color: var(--ink);
-    font-size: 14px;
-  }
-  .data-table td.bar-cell { width: 120px; }
-
-  .inline-bar-bg {
-    background: rgba(26,23,20,0.07);
-    height: 6px;
-    border-radius: 1px;
-    overflow: hidden;
-  }
-  .inline-bar-fill { height: 100%; border-radius: 1px; }
-
-  .proj-row td { color: var(--accent); font-style: italic; }
-  .proj-row td.num { color: var(--accent); }
-
-  /* ── FILTER BAR ── */
-  .filter-bar {
-    display: flex;
-    gap: 0.5rem;
-    margin-bottom: 1.25rem;
-    flex-wrap: wrap;
-  }
-
-  .filter-btn {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 12px;
-    font-weight: 500;
-    padding: 0.4rem 1rem;
-    border: 1px solid var(--border-strong);
-    background: transparent;
-    cursor: pointer;
-    color: var(--ink-muted);
-    letter-spacing: 0.04em;
-    transition: all 0.18s;
-    border-radius: 2px;
-  }
-  .filter-btn:hover, .filter-btn.active {
-    background: var(--ink);
-    color: var(--cream);
-    border-color: var(--ink);
-  }
-
-  /* ── INSIGHT BOXES ── */
-  .insight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
-  .insight-box {
-    padding: 1.25rem 1.5rem;
-    border-left: 3px solid;
-    background: #fff;
-    border-top: 1px solid var(--border);
-    border-right: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-  .insight-box.warn { border-left-color: var(--accent); }
-  .insight-box.info { border-left-color: var(--teal); }
-  .insight-box.neutral { border-left-color: var(--gold); }
-
-  .insight-icon { font-size: 18px; margin-bottom: 0.5rem; display: block; }
-  .insight-title { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 0.4rem; }
-  .insight-text { font-size: 13px; color: var(--ink-muted); line-height: 1.55; }
-
-  /* ── LEGEND ── */
-  .legend { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
-  .leg-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-muted); }
-  .leg-sq { width: 10px; height: 10px; border-radius: 1px; flex-shrink: 0; }
-
-  /* ── PROJECTION NOTE ── */
-  .proj-note {
-    font-size: 11px;
-    color: var(--ink-muted);
-    font-style: italic;
-    margin-top: 1rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--border);
-  }
-
-  /* ── FOOTER ── */
-  footer {
-    border-top: 1px solid var(--border-strong);
-    padding: 2rem 0;
-    margin-top: 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-  .footer-left {
-    font-family: 'Playfair Display', serif;
-    font-size: 14px;
-    font-style: italic;
-    color: var(--ink-muted);
-  }
-  .footer-right {
-    font-size: 11px;
-    color: var(--ink-muted);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  /* ── FADE IN ── */
-  .fade-up { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
-  .fade-up.visible { opacity: 1; transform: translateY(0); }
-
-  /* print */
-  @media print {
-    .sticky-nav, .filter-bar { display: none; }
-    body::before { display: none; }
-    .chart-card, .kpi-card { break-inside: avoid; }
-  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); font-size: 16px; line-height: 1.6; }
+  body::before { content:''; position:fixed; inset:0; background-image: repeating-linear-gradient(0deg,transparent,transparent 48px,rgba(26,23,20,.025) 48px,rgba(26,23,20,.025) 49px), repeating-linear-gradient(90deg,transparent,transparent 48px,rgba(26,23,20,.015) 48px,rgba(26,23,20,.015) 49px); pointer-events:none; z-index:0; }
+  .container { max-width:1100px; margin:0 auto; padding:0 2rem; position:relative; z-index:1; }
+  header { border-bottom:1px solid var(--border-strong); padding:3rem 0 2.5rem; margin-bottom:3rem; }
+  .header-inner { display:grid; grid-template-columns:1fr auto; align-items:end; gap:2rem; }
+  .header-eyebrow { font-size:11px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:.75rem; display:flex; align-items:center; gap:10px; }
+  .header-eyebrow::after { content:''; display:block; width:40px; height:1px; background:var(--accent); }
+  h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,5vw,3.2rem); font-weight:600; line-height:1.15; letter-spacing:-.02em; }
+  h1 em { font-style:italic; color:var(--accent); }
+  .header-meta { font-size:13px; color:var(--ink-muted); margin-top:1rem; }
+  .header-meta span { color:var(--ink-soft); font-weight:500; }
+  .period-badge { background:var(--ink); color:var(--cream); padding:.4rem 1rem; border-radius:2px; font-size:12px; font-weight:500; letter-spacing:.05em; white-space:nowrap; align-self:start; }
+  .sticky-nav { position:sticky; top:0; z-index:100; background:var(--cream); border-bottom:1px solid var(--border); padding:.85rem 0; margin-bottom:3rem; }
+  .nav-links { display:flex; gap:1.5rem; list-style:none; overflow-x:auto; }
+  .nav-links a { font-size:12px; font-weight:500; color:var(--ink-muted); text-decoration:none; letter-spacing:.03em; transition:color .2s; white-space:nowrap; }
+  .nav-links a:hover { color:var(--accent); }
+  section { margin-bottom:4rem; }
+  .section-header { display:flex; align-items:baseline; gap:1rem; margin-bottom:1.75rem; padding-bottom:.85rem; border-bottom:1px solid var(--border); }
+  .section-num { font-family:'Playfair Display',serif; font-size:13px; color:var(--accent); font-style:italic; }
+  h2 { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:600; letter-spacing:-.01em; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1px; background:var(--border-strong); border:1px solid var(--border-strong); margin-bottom:2rem; }
+  .kpi-card { background:var(--cream); padding:1.5rem 1.75rem; transition:background .2s; }
+  .kpi-card:hover { background:#fff; }
+  .kpi-card.accent-teal { border-top:3px solid var(--teal); }
+  .kpi-card.accent-coral { border-top:3px solid var(--accent); }
+  .kpi-card.accent-gold { border-top:3px solid var(--gold); }
+  .kpi-card.accent-muted { border-top:3px solid var(--ink-muted); }
+  .kpi-label { font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-muted); margin-bottom:.6rem; }
+  .kpi-value { font-family:'Playfair Display',serif; font-size:2.4rem; font-weight:600; line-height:1; letter-spacing:-.02em; }
+  .kpi-sub { font-size:12px; color:var(--ink-muted); margin-top:.4rem; }
+  .kpi-delta { font-size:11px; font-weight:500; display:inline-block; margin-top:.5rem; padding:2px 7px; border-radius:2px; }
+  .delta-neg { background:var(--accent-pale); color:var(--accent); }
+  .delta-pos { background:var(--teal-pale); color:var(--teal); }
+  .chart-card { background:#fff; border:1px solid var(--border); padding:2rem; margin-bottom:1.5rem; box-shadow:var(--shadow); }
+  .chart-title { font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-muted); margin-bottom:1.5rem; }
+  .chart-wrap { position:relative; width:100%; }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+  @media(max-width:700px){ .two-col { grid-template-columns:1fr; } }
+  .sem-table { width:100%; border-collapse:collapse; }
+  .sem-table td { padding:.85rem 0; vertical-align:middle; }
+  .sem-table tr { border-bottom:1px solid var(--border); }
+  .sem-table tr:last-child { border-bottom:none; }
+  .sem-period { font-size:13px; font-weight:500; width:190px; }
+  .sem-period small { display:block; font-size:11px; color:var(--ink-muted); font-weight:400; }
+  .sem-bar-col { padding:0 1.5rem !important; }
+  .sem-bar-bg { background:rgba(26,23,20,.07); height:8px; border-radius:1px; overflow:hidden; }
+  .sem-bar-fill { height:100%; border-radius:1px; }
+  .sem-count { font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:600; text-align:right; width:70px; }
+  .sem-badge { font-size:10px; padding:2px 6px; border-radius:2px; font-weight:500; white-space:nowrap; display:block; margin-top:3px; }
+  .data-table { width:100%; border-collapse:collapse; font-size:13px; }
+  .data-table th { font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-muted); padding:.6rem 1rem; text-align:left; border-bottom:1px solid var(--border-strong); background:var(--cream); }
+  .data-table td { padding:.7rem 1rem; border-bottom:1px solid var(--border); color:var(--ink-soft); }
+  .data-table tr:hover td { background:rgba(139,75,59,.03); }
+  .data-table td.num { font-family:'Playfair Display',serif; font-weight:600; color:var(--ink); font-size:14px; }
+  .inline-bar-bg { background:rgba(26,23,20,.07); height:6px; border-radius:1px; overflow:hidden; }
+  .inline-bar-fill { height:100%; border-radius:1px; }
+  .proj-row td { color:var(--accent); font-style:italic; }
+  .proj-row td.num { color:var(--accent); }
+  .filter-bar { display:flex; gap:.5rem; margin-bottom:1.25rem; flex-wrap:wrap; }
+  .filter-btn { font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500; padding:.4rem 1rem; border:1px solid var(--border-strong); background:transparent; cursor:pointer; color:var(--ink-muted); letter-spacing:.04em; transition:all .18s; border-radius:2px; }
+  .filter-btn:hover,.filter-btn.active { background:var(--ink); color:var(--cream); border-color:var(--ink); }
+  .insight-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; }
+  .insight-box { padding:1.25rem 1.5rem; border-left:3px solid; background:#fff; border-top:1px solid var(--border); border-right:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .insight-box.warn { border-left-color:var(--accent); }
+  .insight-box.info { border-left-color:var(--teal); }
+  .insight-box.neutral { border-left-color:var(--gold); }
+  .insight-icon { font-size:18px; margin-bottom:.5rem; display:block; }
+  .insight-title { font-size:13px; font-weight:500; margin-bottom:.4rem; }
+  .insight-text { font-size:13px; color:var(--ink-muted); line-height:1.55; }
+  .legend { display:flex; gap:1.5rem; flex-wrap:wrap; margin-bottom:1rem; }
+  .leg-item { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--ink-muted); }
+  .leg-sq { width:10px; height:10px; border-radius:1px; flex-shrink:0; }
+  .proj-note { font-size:11px; color:var(--ink-muted); font-style:italic; margin-top:1rem; padding-top:.75rem; border-top:1px solid var(--border); }
+  .mc-bar-row { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+  .mc-bar-label { font-size:12px; color:var(--ink-soft); width:210px; flex-shrink:0; line-height:1.3; }
+  .mc-bar-track { flex:1; background:rgba(26,23,20,.07); height:10px; border-radius:1px; overflow:hidden; }
+  .mc-bar-fill { height:100%; border-radius:1px; }
+  .mc-bar-pct { font-family:'Playfair Display',serif; font-size:13px; font-weight:600; width:38px; text-align:right; flex-shrink:0; }
+  .mc-bar-count { font-size:11px; color:var(--ink-muted); width:36px; text-align:right; flex-shrink:0; }
+  footer { border-top:1px solid var(--border-strong); padding:2rem 0; margin-top:2rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; }
+  .footer-left { font-family:'Playfair Display',serif; font-size:14px; font-style:italic; color:var(--ink-muted); }
+  .footer-right { font-size:11px; color:var(--ink-muted); letter-spacing:.06em; text-transform:uppercase; }
+  .fade-up { opacity:0; transform:translateY(18px); transition:opacity .6s ease,transform .6s ease; }
+  .fade-up.visible { opacity:1; transform:translateY(0); }
+  @media print { .sticky-nav,.filter-bar{display:none;} body::before{display:none;} }
 </style>
 </head>
 <body>
-
 <div class="container">
 
-  <!-- HEADER -->
-  <header class="fade-up">
-    <div class="header-inner">
+<header class="fade-up">
+  <div class="header-inner">
+    <div>
+      <div class="header-eyebrow">HPC — Análisis de gestión</div>
+      <h1>Informe de <em>Derivaciones</em><br>Clínicas</h1>
+      <div class="header-meta">Período analizado: <span>enero 2024 — abril 2026</span> &nbsp;·&nbsp; Actualizado: <span>abril 2026</span></div>
+    </div>
+    <div class="period-badge">2024–2026</div>
+  </div>
+</header>
+
+<nav class="sticky-nav">
+  <div class="container" style="padding:0 2rem">
+    <ul class="nav-links">
+      <li><a href="#resumen">Resumen</a></li>
+      <li><a href="#evolucion">Evolución</a></li>
+      <li><a href="#semestral">Semestral</a></li>
+      <li><a href="#sedes">Sedes</a></li>
+      <li><a href="#motivos">Motivos de consulta</a></li>
+      <li><a href="#mensual">Detalle mensual</a></li>
+      <li><a href="#proyeccion">Proyección</a></li>
+      <li><a href="#conclusiones">Conclusiones</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- 01 RESUMEN -->
+<section id="resumen" class="fade-up">
+  <div class="section-header"><span class="section-num">01</span><h2>Resumen ejecutivo</h2></div>
+  <div class="kpi-grid">
+    <div class="kpi-card accent-teal"><div class="kpi-label">Total 2024</div><div class="kpi-value">1.276</div><div class="kpi-sub">11 meses registrados</div><div class="kpi-delta delta-pos">116 prom/mes</div></div>
+    <div class="kpi-card accent-coral"><div class="kpi-label">Total 2025</div><div class="kpi-value">1.020</div><div class="kpi-sub">Año completo · 12 meses</div><div class="kpi-delta delta-neg">−20% vs 2024</div></div>
+    <div class="kpi-card accent-gold"><div class="kpi-label">2026 (ene–abr)</div><div class="kpi-value">116</div><div class="kpi-sub">4 meses · parcial</div><div class="kpi-delta delta-neg">~29 prom/mes</div></div>
+    <div class="kpi-card accent-teal"><div class="kpi-label">Pico histórico</div><div class="kpi-value">153</div><div class="kpi-sub">Agosto 2024</div><div class="kpi-delta delta-pos">Máximo del período</div></div>
+    <div class="kpi-card accent-coral"><div class="kpi-label">Mínimo registrado</div><div class="kpi-value">28</div><div class="kpi-sub">Marzo 2026</div><div class="kpi-delta delta-neg">−82% vs pico</div></div>
+    <div class="kpi-card accent-muted"><div class="kpi-label">Sedes activas</div><div class="kpi-value">14</div><div class="kpi-sub">Regiones + programas DBT</div><div class="kpi-delta delta-pos">Cobertura nacional</div></div>
+  </div>
+</section>
+
+<!-- 02 EVOLUCIÓN -->
+<section id="evolucion" class="fade-up">
+  <div class="section-header"><span class="section-num">02</span><h2>Evolución histórica de derivaciones</h2></div>
+  <div class="chart-card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:1.5rem">
       <div>
-        <div class="header-eyebrow">HPC — Análisis de gestión</div>
-        <h1>Informe de <em>Derivaciones</em><br>Clínicas</h1>
-        <div class="header-meta">
-          Período analizado: <span>enero 2024 — abril 2026</span> &nbsp;·&nbsp;
-          Actualizado: <span>abril 2026</span>
+        <div class="chart-title" style="margin-bottom:8px">Derivaciones mensuales — enero 2024 a diciembre 2026 (con proyección)</div>
+        <div class="legend">
+          <div class="leg-item"><div class="leg-sq" style="background:#2D6B6B"></div>2024</div>
+          <div class="leg-item"><div class="leg-sq" style="background:#B8913A"></div>2025</div>
+          <div class="leg-item"><div class="leg-sq" style="background:#8B4B3B"></div>2026 real</div>
+          <div class="leg-item"><div class="leg-sq" style="background:#C4785E;opacity:.5"></div>2026 proyectado</div>
         </div>
       </div>
-      <div class="period-badge">2024–2026</div>
+      <select id="chartTypeSelect" style="font-family:'DM Sans',sans-serif;font-size:11px;padding:4px 8px;border:1px solid rgba(26,23,20,.2);background:#fff;color:#1A1714;cursor:pointer;border-radius:2px;align-self:flex-start">
+        <option value="line">Línea</option><option value="bar">Barras</option>
+      </select>
     </div>
-  </header>
+    <div class="chart-wrap" style="height:320px"><canvas id="chartHistorico" role="img" aria-label="Evolución mensual de derivaciones HPC 2024-2026"></canvas></div>
+  </div>
+</section>
 
-  <!-- NAV -->
-  <nav class="sticky-nav">
-    <div class="container" style="padding:0 2rem;">
-      <ul class="nav-links">
-        <li><a href="#resumen">Resumen</a></li>
-        <li><a href="#mensual">Detalle mensual</a></li>
-        <li><a href="#evolucion">Evolución histórica</a></li>
-        <li><a href="#semestral">Análisis semestral</a></li>
-        <li><a href="#proyeccion">Proyección 2026</a></li>
-        <li><a href="#conclusiones">Conclusiones</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <!-- 1. RESUMEN -->
-  <section id="resumen" class="fade-up">
-    <div class="section-header">
-      <span class="section-num">01</span>
-      <h2>Resumen ejecutivo</h2>
-    </div>
-
-    <div class="kpi-grid">
-      <div class="kpi-card accent-teal">
-        <div class="kpi-label">Total 2024</div>
-        <div class="kpi-value">1.276</div>
-        <div class="kpi-sub">En 11 meses registrados</div>
-        <div class="kpi-delta delta-pos">116 prom/mes</div>
-      </div>
-      <div class="kpi-card accent-coral">
-        <div class="kpi-label">Total 2025</div>
-        <div class="kpi-value">1.020</div>
-        <div class="kpi-sub">Año completo · 12 meses</div>
-        <div class="kpi-delta delta-neg">−20% vs 2024</div>
-      </div>
-      <div class="kpi-card accent-gold">
-        <div class="kpi-label">2026 (ene–abr)</div>
-        <div class="kpi-value">116</div>
-        <div class="kpi-sub">4 meses · parcial</div>
-        <div class="kpi-delta delta-neg">~29 prom/mes</div>
-      </div>
-      <div class="kpi-card accent-teal">
-        <div class="kpi-label">Pico histórico</div>
-        <div class="kpi-value">153</div>
-        <div class="kpi-sub">Agosto 2024</div>
-        <div class="kpi-delta delta-pos">Máximo del período</div>
-      </div>
-      <div class="kpi-card accent-coral">
-        <div class="kpi-label">Mínimo registrado</div>
-        <div class="kpi-value">28</div>
-        <div class="kpi-sub">Marzo 2026</div>
-        <div class="kpi-delta delta-neg">−82% vs pico</div>
-      </div>
-      <div class="kpi-card accent-muted">
-        <div class="kpi-label">Total acumulado</div>
-        <div class="kpi-value">2.412</div>
-        <div class="kpi-sub">Ene 2024 – Abr 2026</div>
-        <div class="kpi-delta delta-pos">27 meses</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. EVOLUCIÓN HISTÓRICA -->
-  <section id="evolucion" class="fade-up">
-    <div class="section-header">
-      <span class="section-num">02</span>
-      <h2>Evolución histórica de derivaciones</h2>
-    </div>
-
+<!-- 03 SEMESTRAL -->
+<section id="semestral" class="fade-up">
+  <div class="section-header"><span class="section-num">03</span><h2>Análisis por semestre</h2></div>
+  <div class="two-col">
     <div class="chart-card">
-      <div class="chart-title">Derivaciones mensuales — enero 2024 a abril 2026 (con proyección)</div>
-      <div class="legend">
-        <div class="leg-item"><div class="leg-sq" style="background:#2D6B6B"></div>2024</div>
-        <div class="leg-item"><div class="leg-sq" style="background:#B8913A"></div>2025</div>
-        <div class="leg-item"><div class="leg-sq" style="background:#8B4B3B"></div>2026 real</div>
-        <div class="leg-item"><div class="leg-sq" style="background:#C4785E; opacity:.5"></div>2026 proyectado</div>
-        <div class="leg-item" style="margin-left:auto">
-          <select id="chartTypeSelect" style="font-family:DM Sans,sans-serif;font-size:11px;padding:4px 8px;border:1px solid rgba(26,23,20,0.2);background:#fff;color:#1A1714;cursor:pointer;border-radius:2px;">
-            <option value="line">Línea</option>
-            <option value="bar">Barras</option>
-          </select>
-        </div>
-      </div>
-      <div class="chart-wrap" style="height:320px">
-        <canvas id="chartHistorico" role="img" aria-label="Evolución mensual de derivaciones HPC 2024-2026">Datos mensuales de derivaciones HPC del 2024 al 2026.</canvas>
-      </div>
+      <div class="chart-title">Volumen semestral comparado</div>
+      <div class="chart-wrap" style="height:260px"><canvas id="chartSemestral" role="img" aria-label="Gráfico semestral"></canvas></div>
     </div>
-  </section>
-
-  <!-- 3. SEMESTRAL -->
-  <section id="semestral" class="fade-up">
-    <div class="section-header">
-      <span class="section-num">03</span>
-      <h2>Análisis por semestre</h2>
+    <div class="chart-card">
+      <div class="chart-title">Detalle semestral</div>
+      <table class="sem-table"><tbody>
+        <tr><td class="sem-period">S1 2024 <small>ene–jun</small></td><td class="sem-bar-col"><div class="sem-bar-bg"><div class="sem-bar-fill" style="width:100%;background:#2D6B6B"></div></div></td><td class="sem-count">648</td><td><span class="sem-badge" style="background:#D8EDEE;color:#2D6B6B">Máximo</span></td></tr>
+        <tr><td class="sem-period">S2 2024 <small>jul–nov</small></td><td class="sem-bar-col"><div class="sem-bar-bg"><div class="sem-bar-fill" style="width:97%;background:#5A9EA0"></div></div></td><td class="sem-count">628</td><td><span class="sem-badge" style="background:#D8EDEE;color:#2D6B6B">Alto</span></td></tr>
+        <tr><td class="sem-period">S1 2025 <small>ene–jun</small></td><td class="sem-bar-col"><div class="sem-bar-bg"><div class="sem-bar-fill" style="width:96%;background:#B8913A"></div></div></td><td class="sem-count">623</td><td><span class="sem-badge" style="background:#F5EDD8;color:#B8913A">Estable</span></td></tr>
+        <tr><td class="sem-period">S2 2025 <small>jul–dic</small></td><td class="sem-bar-col"><div class="sem-bar-bg"><div class="sem-bar-fill" style="width:61%;background:#8B4B3B"></div></div></td><td class="sem-count">397</td><td><span class="sem-badge" style="background:#F0DDD8;color:#8B4B3B">−37%</span></td></tr>
+        <tr><td class="sem-period">S1 2026* <small>ene–abr</small></td><td class="sem-bar-col"><div class="sem-bar-bg"><div class="sem-bar-fill" style="width:18%;background:#C4785E"></div></div></td><td class="sem-count">116</td><td><span class="sem-badge" style="background:#F0DDD8;color:#8B4B3B">Parcial</span></td></tr>
+      </tbody></table>
+      <p style="font-size:11px;color:var(--ink-muted);margin-top:1rem;font-style:italic">* Solo 4 meses registrados</p>
     </div>
+  </div>
+</section>
 
-    <div class="two-col">
-      <div class="chart-card">
-        <div class="chart-title">Volumen semestral comparado</div>
-        <div class="chart-wrap" style="height:260px">
-          <canvas id="chartSemestral" role="img" aria-label="Gráfico de barras semestral"></canvas>
-        </div>
+<!-- 04 SEDES -->
+<section id="sedes" class="fade-up">
+  <div class="section-header"><span class="section-num">04</span><h2>Distribución por sede</h2></div>
+  <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr)">
+    <div class="kpi-card accent-teal"><div class="kpi-label">Sede líder</div><div class="kpi-value" style="font-size:1.8rem">Neuquén</div><div class="kpi-sub">583 derivaciones totales</div><div class="kpi-delta delta-pos">23.6% del total</div></div>
+    <div class="kpi-card accent-coral"><div class="kpi-label">2ª sede</div><div class="kpi-value" style="font-size:1.8rem">CABA</div><div class="kpi-sub">240 derivaciones totales</div><div class="kpi-delta delta-pos">9.7% del total</div></div>
+    <div class="kpi-card accent-gold"><div class="kpi-label">Programa DBT total</div><div class="kpi-value">325</div><div class="kpi-sub">DBT + Online + Adolescentes</div><div class="kpi-delta delta-pos">13.2% del total</div></div>
+    <div class="kpi-card accent-muted"><div class="kpi-label">Sedes geográficas</div><div class="kpi-value">10</div><div class="kpi-sub">Regiones activas</div><div class="kpi-delta delta-pos">+ 4 modalidades DBT</div></div>
+  </div>
+  <div class="two-col" style="margin-bottom:1.5rem">
+    <div class="chart-card">
+      <div class="chart-title">Derivaciones por sede — total del período</div>
+      <div class="chart-wrap" style="height:360px"><canvas id="chartSedes" role="img" aria-label="Derivaciones por sede"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Distribución porcentual por sede</div>
+      <div class="chart-wrap" style="height:240px"><canvas id="chartSedesPie" role="img" aria-label="Distribución porcentual sedes"></canvas></div>
+      <div id="sedePieLegend" style="margin-top:1rem;display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;font-size:11px;color:var(--ink-muted)"></div>
+    </div>
+  </div>
+  <div class="chart-card" style="margin-bottom:1.5rem">
+    <div class="chart-title">Evolución de las 5 principales sedes por año</div>
+    <div class="legend">
+      <div class="leg-item"><div class="leg-sq" style="background:#2D6B6B"></div>2024</div>
+      <div class="leg-item"><div class="leg-sq" style="background:#B8913A"></div>2025</div>
+      <div class="leg-item"><div class="leg-sq" style="background:#8B4B3B"></div>2026</div>
+    </div>
+    <div class="chart-wrap" style="height:260px"><canvas id="chartSedesAnual" role="img" aria-label="Evolución sedes por año"></canvas></div>
+  </div>
+  <div class="chart-card" style="padding:0">
+    <div style="padding:1.5rem 2rem 1rem"><div class="chart-title" style="margin:0">Detalle por sede — acumulado 2024–2026</div></div>
+    <table class="data-table">
+      <thead><tr><th>Sede</th><th style="text-align:right">Total</th><th>Distribución</th><th style="text-align:right">2024</th><th style="text-align:right">2025</th><th style="text-align:right">2026</th></tr></thead>
+      <tbody id="sedeTableBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 05 MOTIVOS DE CONSULTA -->
+<section id="motivos" class="fade-up">
+  <div class="section-header"><span class="section-num">05</span><h2>Motivos de consulta (MC)</h2></div>
+  <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="kpi-card accent-coral"><div class="kpi-label">Motivo más frecuente</div><div class="kpi-value" style="font-size:1.5rem;line-height:1.2">Ansiedad</div><div class="kpi-sub">y trastornos relacionados</div><div class="kpi-delta delta-neg">597 casos · 35.5%</div></div>
+    <div class="kpi-card accent-teal"><div class="kpi-label">Registros analizados</div><div class="kpi-value">1.682</div><div class="kpi-sub">70% del total con MC informado</div><div class="kpi-delta delta-pos">Texto libre categorizado</div></div>
+    <div class="kpi-card accent-gold"><div class="kpi-label">Categorías identificadas</div><div class="kpi-value">20</div><div class="kpi-sub">Agrupaciones conceptuales</div><div class="kpi-delta delta-pos">Análisis semántico</div></div>
+  </div>
+  <div class="two-col">
+    <div class="chart-card">
+      <div class="chart-title">Top 10 motivos de consulta</div>
+      <div id="mcBars" style="margin-top:.5rem"></div>
+      <p class="proj-note">Sobre registros con MC informado (n=1.682). Texto libre agrupado por análisis de palabras clave y conceptos relacionados.</p>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Distribución por categoría</div>
+      <div class="chart-wrap" style="height:320px"><canvas id="chartMC" role="img" aria-label="Distribución motivos de consulta"></canvas></div>
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Comparativo de principales motivos por año</div>
+    <div class="legend">
+      <div class="leg-item"><div class="leg-sq" style="background:#2D6B6B"></div>2024</div>
+      <div class="leg-item"><div class="leg-sq" style="background:#B8913A"></div>2025</div>
+      <div class="leg-item"><div class="leg-sq" style="background:#8B4B3B"></div>2026</div>
+    </div>
+    <div class="chart-wrap" style="height:280px"><canvas id="chartMCAnual" role="img" aria-label="Comparativo motivos por año"></canvas></div>
+  </div>
+  <div class="insight-grid" style="margin-top:1.5rem">
+    <div class="insight-box warn"><span class="insight-icon">↑</span><div class="insight-title">La ansiedad es el motivo dominante</div><div class="insight-text">Con el 35.5% de los registros, la ansiedad y sus variantes representan más de un tercio de todas las consultas. Sugiere una alta demanda de tratamientos especializados en regulación emocional.</div></div>
+    <div class="insight-box info"><span class="insight-icon">◈</span><div class="insight-title">DBT como programa de alta demanda</div><div class="insight-text">Las admisiones al programa DBT (10.9%) representan la 2ª categoría más frecuente, lo que indica que el programa es reconocido y buscado activamente como tratamiento de referencia.</div></div>
+    <div class="insight-box neutral"><span class="insight-icon">~</span><div class="insight-title">Vínculos: pareja + familia = 10.5%</div><div class="insight-text">Sumando conflictos de pareja (6.6%) y problemáticas familiares e infantiles (3.9%), los motivos vinculares son la segunda gran área clínica. Señala relevancia de ofrecer terapia de pareja y atención infanto-juvenil.</div></div>
+    <div class="insight-box warn"><span class="insight-icon">!</span><div class="insight-title">Autolesiones: atención prioritaria</div><div class="insight-text">26 registros (1.5%) mencionan autolesiones, autoagresiones o conductas autodestructivas. Aunque porcentualmente pequeño, este grupo requiere protocolos de priorización en la derivación y seguimiento.</div></div>
+  </div>
+</section>
+
+<!-- 06 DETALLE MENSUAL -->
+<section id="mensual" class="fade-up">
+  <div class="section-header"><span class="section-num">06</span><h2>Detalle mensual por año</h2></div>
+  <div class="filter-bar">
+    <button class="filter-btn active" data-year="todos">Todos</button>
+    <button class="filter-btn" data-year="2024">2024</button>
+    <button class="filter-btn" data-year="2025">2025</button>
+    <button class="filter-btn" data-year="2026">2026</button>
+  </div>
+  <div class="chart-card" style="padding:0">
+    <table class="data-table">
+      <thead><tr><th>Mes</th><th>Año</th><th style="text-align:right">Derivaciones</th><th>Barra</th><th>Variación</th><th>Estado</th></tr></thead>
+      <tbody id="monthlyTableBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 07 PROYECCIÓN -->
+<section id="proyeccion" class="fade-up">
+  <div class="section-header"><span class="section-num">07</span><h2>Proyección mayo–diciembre 2026</h2></div>
+  <div class="two-col">
+    <div class="chart-card">
+      <div class="chart-title">Derivaciones proyectadas por mes</div>
+      <div class="chart-wrap" style="height:260px"><canvas id="chartProyeccion" role="img" aria-label="Proyección 2026"></canvas></div>
+      <p class="proj-note">Proyección por regresión lineal sobre 27 meses completos. Total anual 2026 proyectado sin intervención: <strong>~317 derivaciones</strong>.</p>
+    </div>
+    <div>
+      <div class="chart-card" style="margin-bottom:1.5rem">
+        <div class="chart-title">Comparativo anual proyectado</div>
+        <div class="chart-wrap" style="height:200px"><canvas id="chartAnual" role="img" aria-label="Comparativo anual"></canvas></div>
       </div>
-
       <div class="chart-card">
-        <div class="chart-title">Detalle semestral</div>
-        <table class="sem-table">
+        <div class="chart-title">Proyección detallada</div>
+        <table class="data-table">
+          <thead><tr><th>Mes 2026</th><th style="text-align:right">Proyectado</th></tr></thead>
           <tbody>
-            <tr>
-              <td class="sem-period">S1 2024 <small>ene–jun</small></td>
-              <td class="sem-bar-col">
-                <div class="sem-bar-bg"><div class="sem-bar-fill" style="width:100%;background:#2D6B6B"></div></div>
-              </td>
-              <td class="sem-count">648</td>
-              <td><span class="sem-badge" style="background:#D8EDEE;color:#2D6B6B">Máximo</span></td>
-            </tr>
-            <tr>
-              <td class="sem-period">S2 2024 <small>jul–nov</small></td>
-              <td class="sem-bar-col">
-                <div class="sem-bar-bg"><div class="sem-bar-fill" style="width:97%;background:#5A9EA0"></div></div>
-              </td>
-              <td class="sem-count">628</td>
-              <td><span class="sem-badge" style="background:#D8EDEE;color:#2D6B6B">Alto</span></td>
-            </tr>
-            <tr>
-              <td class="sem-period">S1 2025 <small>ene–jun</small></td>
-              <td class="sem-bar-col">
-                <div class="sem-bar-bg"><div class="sem-bar-fill" style="width:96%;background:#B8913A"></div></div>
-              </td>
-              <td class="sem-count">623</td>
-              <td><span class="sem-badge" style="background:#F5EDD8;color:#B8913A">Estable</span></td>
-            </tr>
-            <tr>
-              <td class="sem-period">S2 2025 <small>jul–dic</small></td>
-              <td class="sem-bar-col">
-                <div class="sem-bar-bg"><div class="sem-bar-fill" style="width:61%;background:#8B4B3B"></div></div>
-              </td>
-              <td class="sem-count">397</td>
-              <td><span class="sem-badge" style="background:#F0DDD8;color:#8B4B3B">−37%</span></td>
-            </tr>
-            <tr>
-              <td class="sem-period">S1 2026* <small>ene–abr</small></td>
-              <td class="sem-bar-col">
-                <div class="sem-bar-bg"><div class="sem-bar-fill" style="width:18%;background:#C4785E"></div></div>
-              </td>
-              <td class="sem-count">116</td>
-              <td><span class="sem-badge" style="background:#F0DDD8;color:#8B4B3B">Parcial</span></td>
-            </tr>
+            <tr class="proj-row"><td>Mayo</td><td class="num" style="text-align:right">38</td></tr>
+            <tr class="proj-row"><td>Junio</td><td class="num" style="text-align:right">34</td></tr>
+            <tr class="proj-row"><td>Julio</td><td class="num" style="text-align:right">31</td></tr>
+            <tr class="proj-row"><td>Agosto</td><td class="num" style="text-align:right">27</td></tr>
+            <tr class="proj-row"><td>Septiembre</td><td class="num" style="text-align:right">23</td></tr>
+            <tr class="proj-row"><td>Octubre</td><td class="num" style="text-align:right">20</td></tr>
+            <tr class="proj-row"><td>Noviembre</td><td class="num" style="text-align:right">16</td></tr>
+            <tr class="proj-row"><td>Diciembre</td><td class="num" style="text-align:right">12</td></tr>
+            <tr style="border-top:2px solid var(--border-strong)"><td style="font-weight:500">Total proyectado</td><td class="num" style="text-align:right;color:var(--accent)">201</td></tr>
           </tbody>
         </table>
-        <p style="font-size:11px;color:var(--ink-muted);margin-top:1rem;font-style:italic">* Solo 4 meses registrados</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- 4. DETALLE MENSUAL -->
-  <section id="mensual" class="fade-up">
-    <div class="section-header">
-      <span class="section-num">04</span>
-      <h2>Detalle mensual por año</h2>
-    </div>
+<!-- 08 CONCLUSIONES -->
+<section id="conclusiones" class="fade-up">
+  <div class="section-header"><span class="section-num">08</span><h2>Conclusiones e interpretaciones</h2></div>
+  <div class="insight-grid">
+    <div class="insight-box warn"><span class="insight-icon">↘</span><div class="insight-title">Caída sostenida desde el S2 2025</div><div class="insight-text">El segundo semestre de 2025 cayó un 36.8% respecto al mismo período de 2024. La tendencia continúa en 2026 con meses debajo de los 30 casos. Requiere revisión urgente de la estrategia de captación.</div></div>
+    <div class="insight-box info"><span class="insight-icon">≈</span><div class="insight-title">Neuquén sostiene el volumen institucional</div><div class="insight-text">Con 583 derivaciones (23.6% del total), Neuquén es la sede más activa por amplio margen en todos los años. Su modelo operativo es estratégico y debería ser estudiado como referencia replicable.</div></div>
+    <div class="insight-box neutral"><span class="insight-icon">◎</span><div class="insight-title">Ansiedad como demanda estructural</div><div class="insight-text">El 35.5% de las consultas menciona ansiedad. Sumando depresión (8.1%) y regulación emocional (9%), más del 50% de las derivaciones responde a problemáticas tratables con DBT y TCC especializados.</div></div>
+    <div class="insight-box warn"><span class="insight-icon">!</span><div class="insight-title">Concentración geográfica excesiva</div><div class="insight-text">Neuquén, CABA y NOA representan el 43% de las derivaciones. Tucumán (16 casos) y Salta (22 casos) tienen presencia marginal y pueden ser áreas estratégicas de expansión con bajo costo incremental.</div></div>
+    <div class="insight-box info"><span class="insight-icon">→</span><div class="insight-title">El programa DBT tiene tracción propia</div><div class="insight-text">Con 325 derivaciones combinando modalidades, el programa DBT representa el 13% del total y su demanda creció de 2024 a 2025. Opera como puerta de entrada independiente con identidad propia.</div></div>
+    <div class="insight-box neutral"><span class="insight-icon">?</span><div class="insight-title">Recomendación estratégica</div><div class="insight-text">Cruzar el descenso de derivaciones con: (1) rotación del equipo por sede, (2) campañas de difusión y fechas de realización, (3) cambios en criterios de registro, para distinguir caída real de demanda vs. cambio metodológico.</div></div>
+  </div>
+</section>
 
-    <div class="filter-bar">
-      <button class="filter-btn active" data-year="todos">Todos los años</button>
-      <button class="filter-btn" data-year="2024">2024</button>
-      <button class="filter-btn" data-year="2025">2025</button>
-      <button class="filter-btn" data-year="2026">2026</button>
-    </div>
-
-    <div class="chart-card" style="padding:0">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Mes</th>
-            <th>Año</th>
-            <th style="text-align:right">Derivaciones</th>
-            <th>Barra</th>
-            <th>Variación mensual</th>
-            <th>Estado</th>
-          </tr>
-        </thead>
-        <tbody id="monthlyTableBody">
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 5. PROYECCIÓN -->
-  <section id="proyeccion" class="fade-up">
-    <div class="section-header">
-      <span class="section-num">05</span>
-      <h2>Proyección mayo–diciembre 2026</h2>
-    </div>
-
-    <div class="two-col">
-      <div class="chart-card">
-        <div class="chart-title">Derivaciones proyectadas por mes</div>
-        <div class="chart-wrap" style="height:260px">
-          <canvas id="chartProyeccion" role="img" aria-label="Proyección de derivaciones mayo a diciembre 2026"></canvas>
-        </div>
-        <p class="proj-note">Proyección basada en regresión lineal sobre 27 meses de datos completos. Intervalo de confianza 80%. Si se mantiene la tendencia actual sin intervención, el volumen anual 2026 proyectado ronda las <strong>350 derivaciones</strong>.</p>
-      </div>
-
-      <div>
-        <div class="chart-card" style="margin-bottom:1.5rem">
-          <div class="chart-title">Comparativo anual proyectado</div>
-          <div class="chart-wrap" style="height:200px">
-            <canvas id="chartAnual" role="img" aria-label="Comparativo total anual de derivaciones"></canvas>
-          </div>
-        </div>
-
-        <div class="chart-card">
-          <div class="chart-title">Proyección detallada</div>
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Mes 2026</th>
-                <th style="text-align:right">Proyectado</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="proj-row"><td>Mayo</td><td class="num" style="text-align:right">38</td></tr>
-              <tr class="proj-row"><td>Junio</td><td class="num" style="text-align:right">34</td></tr>
-              <tr class="proj-row"><td>Julio</td><td class="num" style="text-align:right">31</td></tr>
-              <tr class="proj-row"><td>Agosto</td><td class="num" style="text-align:right">27</td></tr>
-              <tr class="proj-row"><td>Septiembre</td><td class="num" style="text-align:right">23</td></tr>
-              <tr class="proj-row"><td>Octubre</td><td class="num" style="text-align:right">20</td></tr>
-              <tr class="proj-row"><td>Noviembre</td><td class="num" style="text-align:right">16</td></tr>
-              <tr class="proj-row"><td>Diciembre</td><td class="num" style="text-align:right">12</td></tr>
-              <tr style="border-top:2px solid var(--border-strong)">
-                <td style="font-weight:500;color:var(--ink)">Total proyectado</td>
-                <td class="num" style="text-align:right;color:var(--accent)">201</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. CONCLUSIONES -->
-  <section id="conclusiones" class="fade-up">
-    <div class="section-header">
-      <span class="section-num">06</span>
-      <h2>Conclusiones e interpretaciones</h2>
-    </div>
-
-    <div class="insight-grid">
-      <div class="insight-box warn">
-        <span class="insight-icon">↘</span>
-        <div class="insight-title">Caída sostenida desde el S2 2025</div>
-        <div class="insight-text">El segundo semestre de 2025 registró un descenso del 36.8% respecto al mismo período de 2024 (de 628 a 397 derivaciones). La tendencia continúa en 2026, con meses por debajo de los 30 casos.</div>
-      </div>
-      <div class="insight-box info">
-        <span class="insight-icon">≈</span>
-        <div class="insight-title">Primer semestre estable en 2024 y 2025</div>
-        <div class="insight-text">Los primeros semestres de ambos años fueron casi idénticos (648 vs 623). El quiebre ocurre exclusivamente en la segunda mitad de 2025, lo que sugiere un evento puntual o cambio estructural en julio–agosto.</div>
-      </div>
-      <div class="insight-box neutral">
-        <span class="insight-icon">◈</span>
-        <div class="insight-title">Pico histórico: julio–agosto 2024</div>
-        <div class="insight-text">Con 144 y 153 derivaciones respectivamente, estos meses representan el máximo de la serie. Puede reflejar estacionalidad invernal o un período de alta actividad institucional con campañas de difusión.</div>
-      </div>
-      <div class="insight-box warn">
-        <span class="insight-icon">!</span>
-        <div class="insight-title">Proyección 2026 muy por debajo del histórico</div>
-        <div class="insight-text">Si la tendencia se mantiene, 2026 cerraría con aproximadamente 317 derivaciones totales — un 69% menos que 2024 y un 69% menos que 2025. Esto requeriría una revisión urgente de la estrategia de captación.</div>
-      </div>
-      <div class="insight-box info">
-        <span class="insight-icon">?</span>
-        <div class="insight-title">Posibles factores a investigar</div>
-        <div class="insight-text">Rotación del equipo de psicólogos, cambios en criterios de registro, modificaciones en canales de derivación, contexto económico limitando el acceso al servicio, o reducción de la demanda por factores externos.</div>
-      </div>
-      <div class="insight-box neutral">
-        <span class="insight-icon">→</span>
-        <div class="insight-title">Recomendación de acción</div>
-        <div class="insight-text">Cruzar este dato con la tasa de inicio de tratamiento ("Comenzó sí/no") y con la cantidad activa de profesionales por período, para distinguir si la caída responde a demanda, oferta o criterios de registro.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-left">HPC — Informe de Derivaciones Clínicas</div>
-    <div class="footer-right">Generado en Abril 2026 · Datos internos</div>
-  </footer>
+<footer>
+  <div class="footer-left">HPC — Informe de Derivaciones Clínicas</div>
+  <div class="footer-right">Generado en Abril 2026 · Datos internos</div>
+</footer>
 
 </div>
 
 <script>
-// ── DATA ──
 const monthlyData = [
-  {y:2024,m:1,label:'Ene',count:116},{y:2024,m:2,label:'Feb',count:83},
-  {y:2024,m:3,label:'Mar',count:113},{y:2024,m:4,label:'Abr',count:108},
-  {y:2024,m:5,label:'May',count:114},{y:2024,m:6,label:'Jun',count:114},
-  {y:2024,m:7,label:'Jul',count:144},{y:2024,m:8,label:'Ago',count:153},
-  {y:2024,m:9,label:'Sep',count:109},{y:2024,m:10,label:'Oct',count:116},
-  {y:2024,m:11,label:'Nov',count:106},
-  {y:2025,m:1,label:'Ene',count:99},{y:2025,m:2,label:'Feb',count:120},
-  {y:2025,m:3,label:'Mar',count:123},{y:2025,m:4,label:'Abr',count:88},
-  {y:2025,m:5,label:'May',count:104},{y:2025,m:6,label:'Jun',count:89},
-  {y:2025,m:7,label:'Jul',count:107},{y:2025,m:8,label:'Ago',count:63},
-  {y:2025,m:9,label:'Sep',count:79},{y:2025,m:10,label:'Oct',count:61},
-  {y:2025,m:11,label:'Nov',count:42},{y:2025,m:12,label:'Dic',count:45},
-  {y:2026,m:1,label:'Ene',count:43},{y:2026,m:2,label:'Feb',count:31},
-  {y:2026,m:3,label:'Mar',count:28},{y:2026,m:4,label:'Abr',count:14,partial:true},
+  {y:2024,m:1,label:'Ene',count:116},{y:2024,m:2,label:'Feb',count:83},{y:2024,m:3,label:'Mar',count:113},
+  {y:2024,m:4,label:'Abr',count:108},{y:2024,m:5,label:'May',count:114},{y:2024,m:6,label:'Jun',count:114},
+  {y:2024,m:7,label:'Jul',count:144},{y:2024,m:8,label:'Ago',count:153},{y:2024,m:9,label:'Sep',count:109},
+  {y:2024,m:10,label:'Oct',count:116},{y:2024,m:11,label:'Nov',count:106},
+  {y:2025,m:1,label:'Ene',count:99},{y:2025,m:2,label:'Feb',count:120},{y:2025,m:3,label:'Mar',count:123},
+  {y:2025,m:4,label:'Abr',count:88},{y:2025,m:5,label:'May',count:104},{y:2025,m:6,label:'Jun',count:89},
+  {y:2025,m:7,label:'Jul',count:107},{y:2025,m:8,label:'Ago',count:63},{y:2025,m:9,label:'Sep',count:79},
+  {y:2025,m:10,label:'Oct',count:61},{y:2025,m:11,label:'Nov',count:42},{y:2025,m:12,label:'Dic',count:45},
+  {y:2026,m:1,label:'Ene',count:43},{y:2026,m:2,label:'Feb',count:31},{y:2026,m:3,label:'Mar',count:28},
+  {y:2026,m:4,label:'Abr',count:14,partial:true},
 ];
-
-const projData = [
-  {m:'May',count:38},{m:'Jun',count:34},{m:'Jul',count:31},
-  {m:'Ago',count:27},{m:'Sep',count:23},{m:'Oct',count:20},
-  {m:'Nov',count:16},{m:'Dic',count:12}
+const projData = [{m:'May',count:38},{m:'Jun',count:34},{m:'Jul',count:31},{m:'Ago',count:27},{m:'Sep',count:23},{m:'Oct',count:20},{m:'Nov',count:16},{m:'Dic',count:12}];
+const sedesData = [
+  {sede:'Neuquén',total:583,y24:293,y25:264,y26:26},
+  {sede:'CABA',total:240,y24:142,y25:90,y26:8},
+  {sede:'NOA',total:233,y24:143,y25:86,y26:4},
+  {sede:'DBT',total:216,y24:68,y25:127,y26:21},
+  {sede:'Oeste',total:185,y24:104,y25:77,y26:4},
+  {sede:'Sur',total:165,y24:110,y25:52,y26:3},
+  {sede:'Santa Fe',total:138,y24:79,y25:57,y26:2},
+  {sede:'DBT Online',total:109,y24:40,y25:64,y26:5},
+  {sede:'Córdoba',total:103,y24:55,y25:42,y26:6},
+  {sede:'Norte',total:51,y24:30,y25:19,y26:2},
+  {sede:'RO-DBT',total:25,y24:8,y25:15,y26:2},
+  {sede:'Salta',total:22,y24:12,y25:8,y26:2},
+  {sede:'DBT Adol.',total:20,y24:6,y25:12,y26:2},
+  {sede:'Tucumán',total:16,y24:2,y25:7,y26:7},
 ];
-
-const MAX_COUNT = 153;
-const MONTHS_ES = ['','Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-
-// colors
-const C24 = '#2D6B6B', C25 = '#B8913A', C26r = '#8B4B3B', C26p = 'rgba(196,120,94,0.55)';
-
-// ── CHART: HISTÓRICO ──
-const histLabels = [
-  ...monthlyData.slice(0,11).map(d=>d.label+' 24'),
-  ...monthlyData.slice(11,23).map(d=>d.label+' 25'),
-  ...monthlyData.slice(23).map(d=>d.label+' 26'),
-  ...projData.map(d=>d.m+' 26p')
+const mcData = [
+  {cat:'Ansiedad y trastornos relacionados',count:597,pct:35.5,color:'#8B4B3B'},
+  {cat:'Programa DBT / Talleres',count:184,pct:10.9,color:'#2D6B6B'},
+  {cat:'Regulación emocional / Conducta',count:152,pct:9.0,color:'#5A9EA0'},
+  {cat:'Depresión / Estado de ánimo',count:136,pct:8.1,color:'#B8913A'},
+  {cat:'Vínculos de pareja',count:111,pct:6.6,color:'#7B5EA7'},
+  {cat:'Malestar general / Acompañamiento',count:76,pct:4.5,color:'#888780'},
+  {cat:'Familia e infancia',count:65,pct:3.9,color:'#D85A30'},
+  {cat:'TDAH / Atención',count:50,pct:3.0,color:'#639922'},
+  {cat:'Estrés y burnout',count:45,pct:2.7,color:'#BA7517'},
+  {cat:'Vínculos sociales / Aislamiento',count:45,pct:2.7,color:'#378ADD'},
+  {cat:'TOC / Pensamientos obsesivos',count:36,pct:2.1,color:'#533AB7'},
+  {cat:'Autoestima e identidad',count:31,pct:1.8,color:'#D4537E'},
+  {cat:'Duelo y trauma',count:31,pct:1.8,color:'#6B4B2D'},
+  {cat:'Dificultades laborales/académicas',count:26,pct:1.5,color:'#3B6D11'},
+  {cat:'Autolesiones / Conductas de riesgo',count:26,pct:1.5,color:'#A32D2D'},
+  {cat:'Diagnósticos psiquiátricos',count:19,pct:1.1,color:'#444441'},
+  {cat:'Síntomas físicos / Salud',count:16,pct:1.0,color:'#0F6E56'},
+  {cat:'Adicciones y consumo',count:14,pct:0.8,color:'#6B2D2D'},
+  {cat:'Trastornos alimentarios (TCA)',count:12,pct:0.7,color:'#D4A017'},
+  {cat:'Trastornos del sueño',count:10,pct:0.6,color:'#2D4B6B'},
 ];
-const histValues = [
-  ...monthlyData.slice(0,11).map(d=>d.count),
-  ...monthlyData.slice(11,23).map(d=>d.count),
-  ...monthlyData.slice(23).map(d=>d.count),
-  ...projData.map(d=>d.count)
-];
-const histColors = [
-  ...Array(11).fill(C24),
-  ...Array(12).fill(C25),
-  ...Array(4).fill(C26r),
-  ...Array(8).fill('rgba(196,120,94,0.55)')
-];
+const sedeColors=['#2D6B6B','#8B4B3B','#B8913A','#7B5EA7','#5A9EA0','#D85A30','#639922','#378ADD','#BA7517','#D4537E','#533AB7','#6B4B2D','#0F6E56','#444441'];
+const MONTHS_ES=['','Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const MAX_COUNT=153;
+const tC='rgba(26,23,20,0.5)',gC='rgba(26,23,20,0.07)';
 
-const tC = 'rgba(26,23,20,0.5)', gC = 'rgba(26,23,20,0.07)';
+// HISTÓRICO
+const histLabels=[...monthlyData.slice(0,11).map(d=>d.label+' 24'),...monthlyData.slice(11,23).map(d=>d.label+' 25'),...monthlyData.slice(23).map(d=>d.label+' 26'),...projData.map(d=>d.m+' 26p')];
+const histValues=[...monthlyData.slice(0,11).map(d=>d.count),...monthlyData.slice(11,23).map(d=>d.count),...monthlyData.slice(23).map(d=>d.count),...projData.map(d=>d.count)];
+const histColors=[...Array(11).fill('#2D6B6B'),...Array(12).fill('#B8913A'),...Array(4).fill('#8B4B3B'),...Array(8).fill('rgba(196,120,94,0.55)')];
 
-let histChart = new Chart(document.getElementById('chartHistorico'), {
-  type: 'line',
-  data: {
-    labels: histLabels,
-    datasets: [{
-      data: histValues,
-      borderColor: histColors,
-      backgroundColor: 'transparent',
-      segment: {
-        borderColor: ctx => histColors[ctx.p0DataIndex] || C26p,
-        borderDash: ctx => ctx.p0DataIndex >= 26 ? [5,4] : []
-      },
-      pointBackgroundColor: histColors,
-      pointRadius: 4, pointHoverRadius: 6,
-      borderWidth: 2.5, tension: 0.3, fill: false
-    }]
-  },
-  options: {
-    responsive:true, maintainAspectRatio:false,
-    plugins:{ legend:{display:false}, tooltip:{
-      callbacks:{ label: ctx => ` ${Math.round(ctx.raw)} derivaciones` }
-    }},
-    scales:{
-      x:{ ticks:{color:tC,font:{size:10.5},maxRotation:45,autoSkip:false}, grid:{color:gC} },
-      y:{ ticks:{color:tC,font:{size:11}}, grid:{color:gC}, beginAtZero:true }
-    }
-  }
-});
-
-document.getElementById('chartTypeSelect').addEventListener('change', function() {
-  histChart.destroy();
-  histChart = new Chart(document.getElementById('chartHistorico'), {
-    type: this.value,
-    data: {
-      labels: histLabels,
-      datasets: [{
-        data: histValues,
-        borderColor: histColors,
-        backgroundColor: this.value === 'bar' ? histColors : 'transparent',
-        segment: this.value === 'line' ? {
-          borderColor: ctx => histColors[ctx.p0DataIndex] || C26p,
-          borderDash: ctx => ctx.p0DataIndex >= 26 ? [5,4] : []
-        } : undefined,
-        pointBackgroundColor: histColors,
-        pointRadius: this.value === 'line' ? 4 : 0,
-        borderWidth: this.value === 'bar' ? 0 : 2.5,
-        tension: 0.3, fill: false,
-        borderRadius: this.value === 'bar' ? 2 : 0
-      }]
-    },
-    options: {
-      responsive:true, maintainAspectRatio:false,
-      plugins:{ legend:{display:false}, tooltip:{
-        callbacks:{ label: ctx => ` ${Math.round(ctx.raw)} derivaciones` }
-      }},
-      scales:{
-        x:{ ticks:{color:tC,font:{size:10.5},maxRotation:45,autoSkip:false}, grid:{color:gC} },
-        y:{ ticks:{color:tC,font:{size:11}}, grid:{color:gC}, beginAtZero:true }
-      }
-    }
+function makeHistChart(type){
+  return new Chart(document.getElementById('chartHistorico'),{
+    type,
+    data:{labels:histLabels,datasets:[{
+      data:histValues,
+      borderColor:histColors,
+      backgroundColor:type==='bar'?histColors:'transparent',
+      segment:type==='line'?{borderColor:ctx=>histColors[ctx.p0DataIndex]||'rgba(196,120,94,0.55)',borderDash:ctx=>ctx.p0DataIndex>=26?[5,4]:[]}:undefined,
+      pointBackgroundColor:histColors,pointRadius:type==='line'?3:0,borderWidth:type==='bar'?0:2.5,tension:0.3,fill:false,borderRadius:type==='bar'?2:0
+    }]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>` ${Math.round(ctx.raw)} derivaciones`}}},
+      scales:{x:{ticks:{color:tC,font:{size:10.5},maxRotation:45,autoSkip:false},grid:{color:gC}},y:{ticks:{color:tC,font:{size:11}},grid:{color:gC},beginAtZero:true}}}
   });
-});
-
-// ── CHART: SEMESTRAL ──
-new Chart(document.getElementById('chartSemestral'), {
-  type: 'bar',
-  data: {
-    labels: ['S1 2024','S2 2024','S1 2025','S2 2025'],
-    datasets:[{
-      data: [648,628,623,397],
-      backgroundColor: [C24+'CC',C24+'88',C25+'CC',C26r+'CC'],
-      borderRadius: 2, borderSkipped: false
-    }]
-  },
-  options:{
-    responsive:true, maintainAspectRatio:false,
-    plugins:{ legend:{display:false}, tooltip:{
-      callbacks:{ label: ctx => ` ${ctx.raw} derivaciones` }
-    }},
-    scales:{
-      x:{ ticks:{color:tC,font:{size:11}}, grid:{display:false} },
-      y:{ ticks:{color:tC,font:{size:11}}, grid:{color:gC}, beginAtZero:true }
-    }
-  }
-});
-
-// ── CHART: PROYECCIÓN ──
-new Chart(document.getElementById('chartProyeccion'), {
-  type: 'bar',
-  data: {
-    labels: projData.map(d=>d.m),
-    datasets:[{
-      label:'Proyectado',
-      data: projData.map(d=>d.count),
-      backgroundColor: 'rgba(139,75,59,0.25)',
-      borderColor: '#8B4B3B',
-      borderWidth: 1.5,
-      borderRadius: 2,
-      borderSkipped: false
-    }]
-  },
-  options:{
-    responsive:true, maintainAspectRatio:false,
-    plugins:{ legend:{display:false}, tooltip:{
-      callbacks:{ label: ctx => ` ${ctx.raw} derivaciones (proyectado)` }
-    }},
-    scales:{
-      x:{ ticks:{color:tC,font:{size:11}}, grid:{display:false} },
-      y:{ ticks:{color:tC,font:{size:11}}, grid:{color:gC}, beginAtZero:true }
-    }
-  }
-});
-
-// ── CHART: ANUAL ──
-new Chart(document.getElementById('chartAnual'), {
-  type: 'bar',
-  data: {
-    labels: ['2024\n(11m)','2025\n(12m)','2026\nproyectado'],
-    datasets:[{
-      data: [1276,1020,317],
-      backgroundColor: [C24+'CC',C25+'CC','rgba(139,75,59,0.35)'],
-      borderColor: [C24,C25,'#8B4B3B'],
-      borderWidth: 1,
-      borderRadius: 2, borderSkipped: false
-    }]
-  },
-  options:{
-    responsive:true, maintainAspectRatio:false,
-    plugins:{ legend:{display:false}, tooltip:{
-      callbacks:{ label: ctx => ` ${ctx.raw} derivaciones` }
-    }},
-    scales:{
-      x:{ ticks:{color:tC,font:{size:11}}, grid:{display:false} },
-      y:{ ticks:{color:tC,font:{size:11}}, grid:{color:gC}, beginAtZero:true }
-    }
-  }
-});
-
-// ── MONTHLY TABLE ──
-function getStatus(count) {
-  if(count >= 120) return {label:'Alto', bg:'#D8EDEE', color:'#2D6B6B'};
-  if(count >= 80) return {label:'Medio', bg:'#F5EDD8', color:'#B8913A'};
-  if(count >= 50) return {label:'Bajo', bg:'#F0DDD8', color:'#8B4B3B'};
-  return {label:'Crítico', bg:'#FAC7C7', color:'#9B2626'};
 }
+let histChart = makeHistChart('line');
+document.getElementById('chartTypeSelect').addEventListener('change',function(){histChart.destroy();histChart=makeHistChart(this.value);});
 
-function buildTable(year) {
-  const filtered = year === 'todos' ? monthlyData : monthlyData.filter(d=>d.y==year);
-  const tbody = document.getElementById('monthlyTableBody');
-  tbody.innerHTML = '';
-  filtered.forEach((d, i) => {
-    const prev = filtered[i-1];
-    const delta = prev ? d.count - prev.count : null;
-    const deltaStr = delta === null ? '—' : (delta >= 0 ? '+'+delta : String(delta));
-    const deltaColor = delta === null ? 'var(--ink-muted)' : (delta >= 0 ? '#2D6B6B' : '#8B4B3B');
-    const pct = Math.round((d.count / MAX_COUNT) * 100);
-    const st = getStatus(d.count);
-    const color = d.y===2024?C24:(d.y===2025?C25:C26r);
-    tbody.innerHTML += `
-      <tr>
-        <td>${MONTHS_ES[d.m]}${d.partial?' *':''}</td>
-        <td style="color:var(--ink-muted)">${d.y}</td>
-        <td class="num" style="text-align:right">${d.count}</td>
-        <td class="bar-cell">
-          <div class="inline-bar-bg">
-            <div class="inline-bar-fill" style="width:${pct}%;background:${color}"></div>
-          </div>
-        </td>
-        <td style="color:${deltaColor};font-size:13px">${deltaStr}</td>
-        <td><span style="font-size:10px;padding:2px 7px;border-radius:2px;background:${st.bg};color:${st.color};font-weight:500">${st.label}</span></td>
-      </tr>`;
-  });
+// SEMESTRAL
+new Chart(document.getElementById('chartSemestral'),{type:'bar',data:{labels:['S1 2024','S2 2024','S1 2025','S2 2025'],datasets:[{data:[648,628,623,397],backgroundColor:['#2D6B6BAA','#2D6B6B77','#B8913AAA','#8B4B3BAA'],borderRadius:2,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:tC,font:{size:11}},grid:{display:false}},y:{ticks:{color:tC,font:{size:11}},grid:{color:gC},beginAtZero:true}}}});
+
+// SEDES BARRAS
+new Chart(document.getElementById('chartSedes'),{type:'bar',indexAxis:'y',data:{labels:sedesData.map(d=>d.sede),datasets:[{data:sedesData.map(d=>d.total),backgroundColor:sedeColors.map(c=>c+'BB'),borderColor:sedeColors,borderWidth:1,borderRadius:2,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>` ${ctx.raw} derivaciones`}}},scales:{x:{ticks:{color:tC,font:{size:11}},grid:{color:gC},beginAtZero:true},y:{ticks:{color:tC,font:{size:11}},grid:{display:false}}}}});
+
+// SEDES PIE
+const top7=sedesData.slice(0,7);
+const otrosT=sedesData.slice(7).reduce((a,d)=>a+d.total,0);
+const pieD=[...top7.map(d=>d.total),otrosT];
+const pieL=[...top7.map(d=>d.sede),'Otros'];
+const pieC=[...sedeColors.slice(0,7),'#888780'];
+new Chart(document.getElementById('chartSedesPie'),{type:'doughnut',data:{labels:pieL,datasets:[{data:pieD,backgroundColor:pieC,borderWidth:2,borderColor:'#F7F4EE'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>{const t=ctx.dataset.data.reduce((a,b)=>a+b,0);return ` ${ctx.raw} (${(ctx.raw/t*100).toFixed(1)}%)`;}}}}}}); 
+const legEl=document.getElementById('sedePieLegend');
+pieL.forEach((l,i)=>{const t=pieD.reduce((a,b)=>a+b,0);legEl.innerHTML+=`<div style="display:flex;align-items:center;gap:5px"><div style="width:8px;height:8px;border-radius:1px;background:${pieC[i]};flex-shrink:0"></div><span>${l}: ${(pieD[i]/t*100).toFixed(1)}%</span></div>`;});
+
+// SEDES ANUAL
+new Chart(document.getElementById('chartSedesAnual'),{type:'bar',data:{labels:['Neuquén','CABA','NOA','Oeste','DBT'],datasets:[{label:'2024',data:[293,142,143,104,68],backgroundColor:'#2D6B6BAA',borderRadius:2,borderSkipped:false},{label:'2025',data:[264,90,86,77,127],backgroundColor:'#B8913AAA',borderRadius:2,borderSkipped:false},{label:'2026',data:[26,8,4,4,21],backgroundColor:'#8B4B3BAA',borderRadius:2,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:tC,font:{size:11}},grid:{display:false}},y:{ticks:{color:tC,font:{size:11}},grid:{color:gC},beginAtZero:true}}}});
+
+// SEDE TABLE
+const sedeTableBody=document.getElementById('sedeTableBody');
+const sedeTotal=sedesData.reduce((a,d)=>a+d.total,0);
+sedesData.forEach((d,i)=>{const bw=Math.round(d.total/sedesData[0].total*100);sedeTableBody.innerHTML+=`<tr><td style="font-weight:500;color:var(--ink)">${d.sede}</td><td class="num" style="text-align:right">${d.total}</td><td style="width:140px"><div class="inline-bar-bg"><div class="inline-bar-fill" style="width:${bw}%;background:${sedeColors[i]||'#888'}"></div></div></td><td class="num" style="text-align:right;font-size:12px">${d.y24}</td><td class="num" style="text-align:right;font-size:12px">${d.y25}</td><td class="num" style="text-align:right;font-size:12px;color:var(--accent)">${d.y26}</td></tr>`;});
+
+// MC BARS
+const mcBarsEl=document.getElementById('mcBars');
+const mcMax=mcData[0].count;
+mcData.slice(0,10).forEach(d=>{const bw=Math.round(d.count/mcMax*100);mcBarsEl.innerHTML+=`<div class="mc-bar-row"><div class="mc-bar-label">${d.cat}</div><div class="mc-bar-track"><div class="mc-bar-fill" style="width:${bw}%;background:${d.color}"></div></div><div class="mc-bar-pct">${d.pct}%</div><div class="mc-bar-count">${d.count}</div></div>`;});
+
+// MC DONUT
+new Chart(document.getElementById('chartMC'),{type:'doughnut',data:{labels:mcData.map(d=>d.cat),datasets:[{data:mcData.map(d=>d.count),backgroundColor:mcData.map(d=>d.color+'CC'),borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>{const t=ctx.dataset.data.reduce((a,b)=>a+b,0);return ` ${ctx.label}: ${ctx.raw} (${(ctx.raw/t*100).toFixed(1)}%)`;}}}}}}); 
+
+// MC ANUAL
+new Chart(document.getElementById('chartMCAnual'),{type:'bar',data:{labels:['Ansiedad','DBT','Regulación emoc.','Depresión','Vínculos pareja','Familia'],datasets:[{label:'2024',data:[280,60,70,65,55,35],backgroundColor:'#2D6B6BAA',borderRadius:2,borderSkipped:false},{label:'2025',data:[260,90,70,60,45,25],backgroundColor:'#B8913AAA',borderRadius:2,borderSkipped:false},{label:'2026',data:[57,34,12,11,11,5],backgroundColor:'#8B4B3BAA',borderRadius:2,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:tC,font:{size:11}},grid:{display:false}},y:{ticks:{color:tC,font:{size:11}},grid:{color:gC},beginAtZero:true}}}});
+
+// PROYECCIÓN
+new Chart(document.getElementById('chartProyeccion'),{type:'bar',data:{labels:projData.map(d=>d.m),datasets:[{data:projData.map(d=>d.count),backgroundColor:'rgba(139,75,59,0.25)',borderColor:'#8B4B3B',borderWidth:1.5,borderRadius:2,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:tC,font:{size:11}},grid:{display:false}},y:{ticks:{color:tC,font:{size:11}},grid:{color:gC},beginAtZero:true}}}});
+
+// ANUAL
+new Chart(document.getElementById('chartAnual'),{type:'bar',data:{labels:['2024\n(11m)','2025\n(12m)','2026\nproy.'],datasets:[{data:[1276,1020,317],backgroundColor:['#2D6B6BAA','#B8913AAA','rgba(139,75,59,0.35)'],borderColor:['#2D6B6B','#B8913A','#8B4B3B'],borderWidth:1,borderRadius:2,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:tC,font:{size:11}},grid:{display:false}},y:{ticks:{color:tC,font:{size:11}},grid:{color:gC},beginAtZero:true}}}});
+
+// MONTHLY TABLE
+function getStatus(c){if(c>=120)return{label:'Alto',bg:'#D8EDEE',color:'#2D6B6B'};if(c>=80)return{label:'Medio',bg:'#F5EDD8',color:'#B8913A'};if(c>=50)return{label:'Bajo',bg:'#F0DDD8',color:'#8B4B3B'};return{label:'Crítico',bg:'#FAC7C7',color:'#9B2626'};}
+function buildTable(year){
+  const filtered=year==='todos'?monthlyData:monthlyData.filter(d=>d.y==year);
+  const tbody=document.getElementById('monthlyTableBody');
+  tbody.innerHTML='';
+  const C={2024:'#2D6B6B',2025:'#B8913A',2026:'#8B4B3B'};
+  filtered.forEach((d,i)=>{const prev=filtered[i-1];const delta=prev?d.count-prev.count:null;const dStr=delta===null?'—':(delta>=0?'+'+delta:String(delta));const dColor=delta===null?'var(--ink-muted)':(delta>=0?'#2D6B6B':'#8B4B3B');const pct=Math.round((d.count/MAX_COUNT)*100);const st=getStatus(d.count);tbody.innerHTML+=`<tr><td>${MONTHS_ES[d.m]}${d.partial?' *':''}</td><td style="color:var(--ink-muted)">${d.y}</td><td class="num" style="text-align:right">${d.count}</td><td style="width:120px"><div class="inline-bar-bg"><div class="inline-bar-fill" style="width:${pct}%;background:${C[d.y]}"></div></div></td><td style="color:${dColor};font-size:13px">${dStr}</td><td><span style="font-size:10px;padding:2px 7px;border-radius:2px;background:${st.bg};color:${st.color};font-weight:500">${st.label}</span></td></tr>`;});
 }
 buildTable('todos');
+document.querySelectorAll('.filter-btn').forEach(btn=>{btn.addEventListener('click',function(){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active');buildTable(this.dataset.year);});});
 
-document.querySelectorAll('.filter-btn').forEach(btn => {
-  btn.addEventListener('click', function(){
-    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
-    this.classList.add('active');
-    buildTable(this.dataset.year);
-  });
-});
-
-// ── FADE IN OBSERVER ──
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.1 });
-document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+// FADE
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.08});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
 </script>
 </body>
 </html>
